@@ -35,7 +35,7 @@
   }
 
   const DEFAULT_CONFIG = {
-    name: "himx",
+    name: "Pratigya",
     age: calcAgeFromDob(BIRTH_DATE_ISO),
     date: "January 20",
     subtitle:
@@ -55,7 +55,7 @@
   const MEMORIES = [
     {
       img: "assets/memory-1.jpg",
-      title: "himx",
+      title: "Pratigya",
       date: "Pookiee🎀 · Favorite Frame",
       note: ""
     }
