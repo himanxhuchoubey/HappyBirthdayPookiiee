@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday — A Little Celebration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle paper grain texture overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Soft ambient aurora bokeh orbs -->
+  <div class="ambient-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+    <span class="orb orb-4"></span>
+  </div>
+
+  <!-- Scroll progress thread -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Subtle distant light thunder & golden shimmer layer -->
+  <div class="thunder-layer" id="thunder-layer" aria-hidden="true">
+    <div class="thunder-flash" id="thunder-flash"></div>
+  </div>
+  <div class="gold-dust-layer" id="gold-dust-layer" aria-hidden="true"></div>
+  <div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
+  <div class="momos-bg-layer" id="momos-bg-layer" aria-hidden="true"></div>
+
+  <!-- Floating ambient balloons (poppable!) & falling flower petals -->
+  <div class="petal-layer" id="petal-layer" aria-hidden="true"></div>
+  <div class="balloon-layer" id="balloon-layer" aria-hidden="true"></div>
+
+  <!-- Full-viewport interactive particle canvas (confetti, sparkles, cursor dust) -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Top Controls Pill -->
+  <header class="floating-nav" role="banner">
+    <a href="#hero" class="nav-brand" id="nav-brand">
+      <span class="nav-brand-dot" aria-hidden="true"></span>
+      <span id="nav-brand-text">For Cutiee..🌸</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Page sections">
+      <a href="#cake-section">Wish</a>
+      <a href="#memories">Memory</a>
+      <a href="#reasons">Notes</a>
+      <a href="#specially-for-you">For You</a>
+      <a href="#letter">Letter</a>
+      <a href="#wish-jar">Jar</a>
+    </nav>
+
+    <div class="nav-controls">
+      <button
+        type="button"
+        class="icon-pill"
+        id="music-toggle"
+        aria-pressed="false"
+        aria-label="Toggle birthday music box"
+        title="Play music box"
+      >
+        <span class="eq-bars" aria-hidden="true">
+          <i></i><i></i><i></i>
+        </span>
+        <svg class="icon-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18V5l12-2v13" />
+          <circle cx="6" cy="18" r="3" />
+          <circle cx="18" cy="16" r="3" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        class="icon-pill"
+        id="confetti-btn"
+        aria-label="Launch confetti celebration"
+        title="Launch confetti"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5.8 11.3 2 22l10.7-3.79" />
+          <path d="M4 3h.01" />
+          <path d="M22 8h.01" />
+          <path d="M15 2h.01" />
+          <path d="M22 20h.01" />
+          <path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10" />
+          <path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17" />
+          <path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7" />
+          <path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        class="icon-pill"
+        id="theme-toggle"
+        aria-label="Switch between Golden Hour and Candlelight Midnight themes"
+        title="Switch theme"
+      >
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        class="icon-pill pill-labeled"
+        id="customize-open"
+        aria-label="Personalize this birthday website"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9" />
+          <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+        </svg>
+        <span>Edit</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Envelope Opening Intro Curtain -->
+  <div class="intro-overlay" id="intro-overlay" role="dialog" aria-modal="true" aria-label="Birthday envelope invitation">
+    <div class="intro-aura" aria-hidden="true"></div>
+    <div class="intro-petals" id="intro-petals" aria-hidden="true"></div>
+
+    <!-- Botanical corner garlands on envelope intro -->
+    <svg class="intro-floral intro-floral-tl" viewBox="0 0 180 150" aria-hidden="true">
+      <path d="M18 138 C24 88, 56 42, 138 22" fill="none" stroke="#6f8b75" stroke-width="2" stroke-linecap="round" />
+      <path d="M36 96 C12 88, 8 64, 24 56 C38 66, 40 82, 36 96 Z" fill="#88a58f" opacity="0.92" />
+      <path d="M56 70 C50 42, 68 24, 86 28 C86 48, 72 64, 56 70 Z" fill="#78967f" opacity="0.9" />
+      <path d="M26 118 C46 118, 60 104, 62 90 C44 92, 30 104, 26 118 Z" fill="#9ab59f" opacity="0.88" />
+      <path d="M98 34 C96 14, 114 6, 130 14 C124 28, 110 36, 98 34 Z" fill="#8aa690" opacity="0.88" />
+      <g transform="translate(54, 48)">
+        <circle cx="0" cy="-11" r="11" fill="#f3c0c6" />
+        <circle cx="10" cy="-3" r="11" fill="#eeb0b9" />
+        <circle cx="7" cy="9" r="11" fill="#e9a0ab" />
+        <circle cx="-7" cy="9" r="11" fill="#f2bcc4" />
+        <circle cx="-10" cy="-3" r="11" fill="#f7ccd2" />
+        <circle cx="0" cy="0" r="8" fill="#d97a82" />
+        <circle cx="0" cy="0" r="3.6" fill="#f5cf84" />
+      </g>
+      <g transform="translate(96, 28) scale(0.68)">
+        <circle cx="0" cy="-10" r="9.5" fill="#fae2d9" />
+        <circle cx="9.5" cy="-3" r="9.5" fill="#f6d2c9" />
+        <circle cx="6" cy="8.5" r="9.5" fill="#f2c4ba" />
+        <circle cx="-6" cy="8.5" r="9.5" fill="#f8d8d1" />
+        <circle cx="-9.5" cy="-3" r="9.5" fill="#fdebe4" />
+        <circle cx="0" cy="0" r="4.5" fill="#efb968" />
+      </g>
+      <circle cx="128" cy="22" r="4.2" fill="#fff5e6" />
+      <circle cx="138" cy="26" r="3" fill="#f7d294" />
+      <circle cx="24" cy="76" r="3.8" fill="#fff5e6" />
+    </svg>
+
+    <svg class="intro-floral intro-floral-br" viewBox="0 0 180 150" aria-hidden="true">
+      <path d="M18 138 C24 88, 56 42, 138 22" fill="none" stroke="#6f8b75" stroke-width="2" stroke-linecap="round" />
+      <path d="M36 96 C12 88, 8 64, 24 56 C38 66, 40 82, 36 96 Z" fill="#88a58f" opacity="0.92" />
+      <path d="M56 70 C50 42, 68 24, 86 28 C86 48, 72 64, 56 70 Z" fill="#78967f" opacity="0.9" />
+      <path d="M26 118 C46 118, 60 104, 62 90 C44 92, 30 104, 26 118 Z" fill="#9ab59f" opacity="0.88" />
+      <g transform="translate(54, 48)">
+        <circle cx="0" cy="-11" r="11" fill="#f3c0c6" />
+        <circle cx="10" cy="-3" r="11" fill="#eeb0b9" />
+        <circle cx="7" cy="9" r="11" fill="#e9a0ab" />
+        <circle cx="-7" cy="9" r="11" fill="#f2bcc4" />
+        <circle cx="-10" cy="-3" r="11" fill="#f7ccd2" />
+        <circle cx="0" cy="0" r="8" fill="#d97a82" />
+        <circle cx="0" cy="0" r="3.6" fill="#f5cf84" />
+      </g>
+      <g transform="translate(96, 28) scale(0.68)">
+        <circle cx="0" cy="-10" r="9.5" fill="#fae2d9" />
+        <circle cx="9.5" cy="-3" r="9.5" fill="#f6d2c9" />
+        <circle cx="6" cy="8.5" r="9.5" fill="#f2c4ba" />
+        <circle cx="-6" cy="8.5" r="9.5" fill="#f8d8d1" />
+        <circle cx="-9.5" cy="-3" r="9.5" fill="#fdebe4" />
+        <circle cx="0" cy="0" r="4.5" fill="#efb968" />
+      </g>
+      <circle cx="128" cy="22" r="4.2" fill="#fff5e6" />
+      <circle cx="138" cy="26" r="3" fill="#f7d294" />
+    </svg>
+
+    <div class="intro-sparkles" aria-hidden="true">
+      <span class="sp sp-1">✦</span>
+      <span class="sp sp-2">✧</span>
+      <span class="sp sp-3">✦</span>
+      <span class="sp sp-4">⋆</span>
+      <span class="sp sp-5">✧</span>
+      <span class="sp sp-6">✦</span>
+      <span class="sp sp-7">✿</span>
+      <span class="sp sp-8">✦</span>
+    </div>
+
+    <div class="intro-content">
+      <p class="intro-kicker" id="intro-kicker">A little note for you</p>
+
+      <button type="button" class="envelope-wrapper" id="envelope-btn" aria-label="Open birthday envelope">
+        <span class="envelope-glow" aria-hidden="true"></span>
+        <div class="envelope">
+          <div class="envelope-back"></div>
+          <div class="envelope-letter">
+            <span class="env-letter-line short"></span>
+            <p class="env-letter-title" id="env-letter-title">Happy Birthday!</p>
+            <span class="env-letter-line"></span>
+            <span class="env-letter-line mid"></span>
+          </div>
+          <div class="envelope-pocket"></div>
+          <span class="envelope-sheen" aria-hidden="true"></span>
+          <div class="envelope-flap"></div>
+          <span class="wax-ripple r1" aria-hidden="true"></span>
+          <span class="wax-ripple r2" aria-hidden="true"></span>
+          <div class="wax-seal" aria-hidden="true">
+            <div class="wax-seal-inner">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M16 4l2.9 7.1L26 14l-7.1 2.9L16 24l-2.9-7.1L6 14l7.1-2.9L16 4z" fill="currentColor" />
+              </svg>
+            </div>
+          </div>
+        </div>
+        <span class="envelope-shadow" aria-hidden="true"></span>
+      </button>
+
+      <p class="intro-hint">✦ Tap the wax seal to open ✦</p>
+    </div>
+
+    <button type="button" class="intro-skip" id="intro-skip">Skip intro</button>
+  </div>
+
+  <!-- Main Content -->
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="hero-inner">
+        <!-- Spinning Editorial Seal -->
+        <div class="rotating-stamp reveal-hero" style="--d: 0.05s" aria-hidden="true">
+          <svg viewBox="0 0 140 140" class="stamp-svg">
+            <defs>
+              <path id="stampCircle" d="M 70, 70 m -50, 0 a 50,50 0 1,1 100,0 a 50,50 0 1,1 -100,0" />
+            </defs>
+            <text>
+              <textPath href="#stampCircle" startOffset="0%">
+                CELEBRATE TODAY • GOLDEN HOUR • MAKE A WISH •
+              </textPath>
+            </text>
+          </svg>
+          <span class="stamp-center">✦</span>
+        </div>
+
+        <div class="hero-badge reveal-hero" style="--d: 0.14s" id="hero-badge">
+          <span class="badge-dot" aria-hidden="true"></span>
+          <span id="hero-age-label">Chapter 15</span>
+          <span class="badge-sep" aria-hidden="true">·</span>
+          <span id="hero-date-label">January 20</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="mask-line"><span class="mask-inner" style="--d: 0.22s">Happy Birthday,</span></span>
+          <span class="mask-line">
+            <span class="mask-inner hero-name-wrap" style="--d: 0.36s">
+              <em class="hero-name" id="hero-name">himx</em>
+              <svg class="brush-underline" viewBox="0 0 360 28" preserveAspectRatio="none" aria-hidden="true">
+                <path
+                  d="M6 19 C 78 5, 224 4, 354 17"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="4.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </span>
+          </span>
+        </h1>
+
+        <p class="hero-subtitle reveal-hero" style="--d: 0.48s" id="hero-subtitle">
+          May this year unfold in slow sunny mornings, loud spontaneous laughter, warm coffee, and everything your heart quietly hopes for.
+        </p>
+
+        <p class="hero-dedication reveal-hero" style="--d: 0.54s">
+          A Small Gift From Himanshu <span aria-hidden="true">💞</span>
+        </p>
+
+        <div class="hero-actions reveal-hero" style="--d: 0.6s">
+          <a href="#cake-section" class="btn btn-primary btn-decorated" id="hero-wish-btn">
+            <span class="btn-snow-cap" aria-hidden="true">
+              <svg viewBox="0 0 156 26" preserveAspectRatio="none">
+                <path d="M6 19 C14 5, 34 3, 48 11 C62 1, 88 2, 102 10 C116 3, 138 6, 150 19 C145 24, 136 18, 130 22 C123 26, 118 18, 108 19 C96 20, 92 25, 84 22 C74 18, 66 23, 56 20 C44 17, 36 25, 28 21 C20 17, 12 24, 6 19 Z" fill="#fffdf9" />
+              </svg>
+            </span>
+            <span>Make a Wish</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M19 12l-7 7-7-7" />
+            </svg>
+          </a>
+          <a href="#specially-for-you" class="btn btn-ribbon">
+            <span>Specially For You</span>
+            <span aria-hidden="true">🎀</span>
+          </a>
+          <a href="#letter" class="btn btn-ghost btn-decorated" id="hero-letter-btn">
+            <span class="btn-snowman" aria-hidden="true">
+              <svg viewBox="0 0 36 42">
+                <!-- tiny winter hat -->
+                <rect x="11" y="4" width="14" height="6" rx="2" fill="#3a2a2e" />
+                <rect x="8" y="9" width="20" height="3" rx="1.5" fill="#cc6463" />
+                <!-- head -->
+                <circle cx="18" cy="17" r="6.5" fill="#fffdf9" stroke="#e4dce0" stroke-width="0.9" />
+                <!-- eyes & carrot nose -->
+                <circle cx="15.8" cy="16" r="1" fill="#231c18" />
+                <circle cx="20.2" cy="16" r="1" fill="#231c18" />
+                <polygon points="18,17.2 22.8,18.2 18,19.2" fill="#ef8c4c" />
+                <!-- scarf -->
+                <rect x="11.5" y="22.4" width="13" height="3.2" rx="1.6" fill="#cc6463" />
+                <path d="M21 25.2 L23.5 31.2 L20.4 31.6 L19 25.6 Z" fill="#b85355" />
+                <!-- body -->
+                <circle cx="18" cy="31.5" r="8.2" fill="#fffdf9" stroke="#e4dce0" stroke-width="0.9" />
+                <!-- buttons -->
+                <circle cx="18" cy="29.6" r="1" fill="#231c18" />
+                <circle cx="18" cy="33.4" r="1" fill="#231c18" />
+              </svg>
+            </span>
+            <span>Read Your Letter</span>
+          </a>
+        </div>
+      </div>
+
+      <a href="#milestones" class="scroll-cue" aria-label="Scroll down">
+        <span class="scroll-cue-line"></span>
+        <span class="scroll-cue-label">Scroll</span>
+      </a>
+    </section>
+
+    <!-- Poetic Stats Strip -->
+    <section class="milestones" id="milestones" aria-label="Celebration milestones">
+      <div class="container">
+        <!-- Aesthetic Mini Birthday Countdown Pill -->
+        <div class="bday-countdown reveal" id="bday-countdown" aria-live="polite">
+          <div class="cd-label-wrap">
+            <span class="badge-dot" aria-hidden="true"></span>
+            <span class="cd-label" id="cd-label">Countdown to Chapter 16</span>
+          </div>
+          <div class="cd-timer" id="cd-timer">
+            <div class="cd-unit"><span class="cd-num" id="cd-days">00</span><span class="cd-tag">d</span></div>
+            <span class="cd-sep" aria-hidden="true">:</span>
+            <div class="cd-unit"><span class="cd-num" id="cd-hours">00</span><span class="cd-tag">h</span></div>
+            <span class="cd-sep" aria-hidden="true">:</span>
+            <div class="cd-unit"><span class="cd-num" id="cd-mins">00</span><span class="cd-tag">m</span></div>
+            <span class="cd-sep" aria-hidden="true">:</span>
+            <div class="cd-unit"><span class="cd-num" id="cd-secs">00</span><span class="cd-tag">s</span></div>
+          </div>
+        </div>
+
+        <div class="milestones-grid reveal">
+          <div class="milestone-card">
+            <span class="milestone-num" id="stat-days" data-target="5820">0</span>
+            <span class="milestone-label">Days around the sun</span>
+          </div>
+          <div class="milestone-card">
+            <span class="milestone-num" id="stat-hours" data-target="139680">0</span>
+            <span class="milestone-label">Hours of golden light</span>
+          </div>
+          <div class="milestone-card">
+            <span class="milestone-num" id="stat-wishes" data-target="1">0</span>
+            <span class="milestone-label">Wishes glowing in the jar</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Birthday Cake & Candles -->
+    <section class="section cake-section" id="cake-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">A timeless ritual</p>
+          <h2 class="section-title">Close your eyes &amp; <em>make a wish</em></h2>
+          <p class="section-desc" id="candle-status">
+            3 of 3 candles lit — tap a flame, hold the blow button, or use your microphone.
+          </p>
+        </div>
+
+        <div class="cake-stage reveal" id="cake-stage">
+          <!-- Warm radial glow behind candles -->
+          <div class="cake-glow" id="cake-glow" aria-hidden="true"></div>
+
+          <!-- Soft falling flower petals right behind the cake -->
+          <div class="cake-petals-layer" id="cake-petals-layer" aria-hidden="true"></div>
+
+          <!-- Animated wind streak layer -->
+          <div class="wind-layer" id="wind-layer" aria-hidden="true">
+            <span class="wind-streak ws-1"></span>
+            <span class="wind-streak ws-2"></span>
+            <span class="wind-streak ws-3"></span>
+            <span class="wind-streak ws-4"></span>
+          </div>
+
+          <!-- Floating wish confirmation star -->
+          <div class="wish-burst-banner" id="wish-burst-banner" aria-live="polite">
+            <span class="wish-star-icon">✦</span>
+            <p>Your wish is tucked away safely among the stars.</p>
+          </div>
+
+          <!-- Illustrated Aesthetic Layered Cake -->
+          <div class="cake-assembly" id="cake-assembly">
+            <!-- Interactive Candles Row -->
+            <div class="candles-row" id="candles-row" role="group" aria-label="Birthday candles">
+              <!-- Populated/enhanced cleanly in HTML for instant render -->
+              <button type="button" class="candle lit" data-index="0" aria-label="Candle 1, lit. Click to blow out">
+                <span class="flame-wrap" aria-hidden="true">
+                  <span class="flame-glow"></span>
+                  <span class="flame-outer"></span>
+                  <span class="flame-inner"></span>
+                  <span class="flame-core"></span>
+                </span>
+                <span class="smoke-wrap" aria-hidden="true">
+                  <i></i><i></i><i></i>
+                </span>
+                <span class="wick"></span>
+                <span class="candle-body stripe-rose tall"></span>
+              </button>
+
+              <button type="button" class="candle lit" data-index="1" aria-label="Candle 2, lit. Click to blow out">
+                <span class="flame-wrap" aria-hidden="true">
+                  <span class="flame-glow"></span>
+                  <span class="flame-outer"></span>
+                  <span class="flame-inner"></span>
+                  <span class="flame-core"></span>
+                </span>
+                <span class="smoke-wrap" aria-hidden="true">
+                  <i></i><i></i><i></i>
+                </span>
+                <span class="wick"></span>
+                <span class="candle-body stripe-gold tallest"></span>
+              </button>
+
+              <button type="button" class="candle lit" data-index="2" aria-label="Candle 3, lit. Click to blow out">
+                <span class="flame-wrap" aria-hidden="true">
+                  <span class="flame-glow"></span>
+                  <span class="flame-outer"></span>
+                  <span class="flame-inner"></span>
+                  <span class="flame-core"></span>
+                </span>
+                <span class="smoke-wrap" aria-hidden="true">
+                  <i></i><i></i><i></i>
+                </span>
+                <span class="wick"></span>
+                <span class="candle-body stripe-sage tall"></span>
+              </button>
+            </div>
+
+            <!-- Cake Top Tier (CSS + SVG Details) -->
+            <div class="cake-tier-top">
+              <div class="berries-row" aria-hidden="true">
+                <span class="berry b1"></span>
+                <span class="pearl p1"></span>
+                <span class="berry b2"></span>
+                <span class="pearl p2"></span>
+                <span class="berry b3"></span>
+                <span class="pearl p3"></span>
+                <span class="berry b4"></span>
+              </div>
+              <div class="frosting-top"></div>
+              <div class="drip-layer">
+                <span class="drip d1"></span>
+                <span class="drip d2"></span>
+                <span class="drip d3"></span>
+                <span class="drip d4"></span>
+                <span class="drip d5"></span>
+                <span class="drip d6"></span>
+              </div>
+              <div class="gold-flecks" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i>
+              </div>
+            </div>
+
+            <!-- Cake Bottom Tier -->
+            <div class="cake-tier-bottom">
+              <div class="scallop-trim" aria-hidden="true"></div>
+              <div class="ribbon-band"></div>
+              <div class="cake-age-tag" id="cake-age-tag">15</div>
+            </div>
+
+            <!-- Fluted Ceramic Pedestal Plate -->
+            <div class="cake-plate" aria-hidden="true">
+              <div class="plate-rim"></div>
+              <div class="plate-stem"></div>
+              <div class="plate-base"></div>
+              <div class="plate-shadow"></div>
+            </div>
+
+            <!-- Matching Botanical Flowers flanking both sides of the cake -->
+            <svg class="cake-floral cake-floral-left" viewBox="0 0 120 120" aria-hidden="true">
+              <path d="M98 106 C76 82, 52 54, 24 34" fill="none" stroke="#6f8b75" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M84 96 C62 100, 44 92, 34 78 C54 74, 72 80, 84 96 Z" fill="#88a58f" opacity="0.92" />
+              <path d="M62 72 C38 72, 24 58, 22 42 C42 46, 56 58, 62 72 Z" fill="#78967f" opacity="0.9" />
+              <path d="M74 68 C78 46, 68 28, 52 22 C48 40, 58 58, 74 68 Z" fill="#9ab59f" opacity="0.88" />
+              <!-- main blush rose -->
+              <g transform="translate(66, 76)">
+                <circle cx="0" cy="-12" r="11.5" fill="#f3c0c6" />
+                <circle cx="11" cy="-3" r="11.5" fill="#eeb0b9" />
+                <circle cx="7" cy="10" r="11.5" fill="#e9a0ab" />
+                <circle cx="-7" cy="10" r="11.5" fill="#f2bcc4" />
+                <circle cx="-11" cy="-3" r="11.5" fill="#f7ccd2" />
+                <circle cx="0" cy="0" r="8" fill="#d97a82" />
+                <circle cx="0" cy="0" r="3.6" fill="#f5cf84" />
+              </g>
+              <!-- cream blossom -->
+              <g transform="translate(38, 46) scale(0.76)">
+                <circle cx="0" cy="-10" r="9.5" fill="#fae2d9" />
+                <circle cx="9.5" cy="-3" r="9.5" fill="#f6d2c9" />
+                <circle cx="6" cy="8.5" r="9.5" fill="#f2c4ba" />
+                <circle cx="-6" cy="8.5" r="9.5" fill="#f8d8d1" />
+                <circle cx="-9.5" cy="-3" r="9.5" fill="#fdebe4" />
+                <circle cx="0" cy="0" r="4.5" fill="#efb968" />
+              </g>
+              <!-- dainty buds -->
+              <circle cx="24" cy="34" r="4.2" fill="#fff5e6" />
+              <circle cx="84" cy="52" r="3.6" fill="#f7d294" />
+              <circle cx="48" cy="94" r="3.8" fill="#fff5e6" />
+              <circle cx="92" cy="92" r="3.2" fill="#f7d294" />
+            </svg>
+
+            <svg class="cake-floral cake-floral-right" viewBox="0 0 120 120" aria-hidden="true">
+              <path d="M98 106 C76 82, 52 54, 24 34" fill="none" stroke="#6f8b75" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M84 96 C62 100, 44 92, 34 78 C54 74, 72 80, 84 96 Z" fill="#88a58f" opacity="0.92" />
+              <path d="M62 72 C38 72, 24 58, 22 42 C42 46, 56 58, 62 72 Z" fill="#78967f" opacity="0.9" />
+              <path d="M74 68 C78 46, 68 28, 52 22 C48 40, 58 58, 74 68 Z" fill="#9ab59f" opacity="0.88" />
+              <g transform="translate(66, 76)">
+                <circle cx="0" cy="-12" r="11.5" fill="#f3c0c6" />
+                <circle cx="11" cy="-3" r="11.5" fill="#eeb0b9" />
+                <circle cx="7" cy="10" r="11.5" fill="#e9a0ab" />
+                <circle cx="-7" cy="10" r="11.5" fill="#f2bcc4" />
+                <circle cx="-11" cy="-3" r="11.5" fill="#f7ccd2" />
+                <circle cx="0" cy="0" r="8" fill="#d97a82" />
+                <circle cx="0" cy="0" r="3.6" fill="#f5cf84" />
+              </g>
+              <g transform="translate(38, 46) scale(0.76)">
+                <circle cx="0" cy="-10" r="9.5" fill="#fae2d9" />
+                <circle cx="9.5" cy="-3" r="9.5" fill="#f6d2c9" />
+                <circle cx="6" cy="8.5" r="9.5" fill="#f2c4ba" />
+                <circle cx="-6" cy="8.5" r="9.5" fill="#f8d8d1" />
+                <circle cx="-9.5" cy="-3" r="9.5" fill="#fdebe4" />
+                <circle cx="0" cy="0" r="4.5" fill="#efb968" />
+              </g>
+              <circle cx="24" cy="34" r="4.2" fill="#fff5e6" />
+              <circle cx="84" cy="52" r="3.6" fill="#f7d294" />
+              <circle cx="48" cy="94" r="3.8" fill="#fff5e6" />
+              <circle cx="92" cy="92" r="3.2" fill="#f7d294" />
+            </svg>
+          </div>
+
+          <!-- Controls -->
+          <div class="cake-controls">
+            <button type="button" class="btn btn-primary" id="blow-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2" />
+                <path d="M9.6 4.6A2 2 0 1 1 11 8H2" />
+                <path d="M12.6 19.4A2 2 0 1 0 14 16H2" />
+              </svg>
+              <span>Blow Out Candles</span>
+            </button>
+
+            <button type="button" class="btn btn-ghost" id="mic-btn" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                <line x1="12" x2="12" y1="19" y2="22" />
+              </svg>
+              <span id="mic-btn-label">Use Microphone</span>
+            </button>
+
+            <button type="button" class="btn btn-subtle" id="relight-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
+              </svg>
+              <span>Relight</span>
+            </button>
+          </div>
+
+          <div class="mic-meter" id="mic-meter" aria-hidden="true">
+            <span class="mic-meter-label">Listening — blow softly toward your mic</span>
+            <div class="mic-meter-track">
+              <div class="mic-meter-fill" id="mic-meter-fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Polaroid Scrapbook Gallery -->
+    <section class="section memories-section" id="memories">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">A favorite snapshot</p>
+          <h2 class="section-title">One moment worth <em>keeping</em></h2>
+          <p class="section-desc">
+            Hover to catch the light, or tap the frame to view it up close.
+          </p>
+        </div>
+
+        <div class="polaroid-feature reveal">
+          <button type="button" class="polaroid polaroid-single" data-memory="0" style="--tilt: -2.2deg">
+            <span class="washi-tape tape-top" aria-hidden="true"></span>
+            <div class="polaroid-frame">
+              <img src="assets/memory-1.jpg" alt="Sunlight through sheer curtains over iced lattes and strawberry shortcake" loading="lazy" />
+              <span class="polaroid-sheen" aria-hidden="true"></span>
+            </div>
+            <div class="polaroid-meta">
+              <span class="polaroid-caption" id="polaroid-caption">himx</span>
+              <span class="polaroid-date">Pookiee🎀 · Favorite Frame</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Reasons Card Stack -->
+    <section class="section reasons-section" id="reasons">
+      <div class="container reasons-layout">
+        <div class="reasons-copy reveal">
+          <p class="eyebrow">Six quiet truths</p>
+          <h2 class="section-title">Little reasons <em>you shine</em></h2>
+          <p class="section-desc">
+            A tiny stack of stationery notes you can flip through whenever you need a reminder of how deeply you are appreciated.
+          </p>
+
+          <div class="deck-controls">
+            <button type="button" class="circle-btn" id="deck-prev" aria-label="Previous note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </button>
+            <span class="deck-counter" id="deck-counter">01 / 06</span>
+            <button type="button" class="circle-btn" id="deck-next" aria-label="Next note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </button>
+            <button type="button" class="btn btn-subtle" id="deck-shuffle">Shuffle</button>
+          </div>
+          <p class="deck-hint">Drag a card or tap to draw the next note</p>
+        </div>
+
+        <div class="deck-stage reveal" style="--d: 0.12s">
+          <div class="card-deck" id="card-deck" aria-live="polite">
+            <!-- Rendered dynamically by script.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Specially For You Section -->
+    <section class="section specially-section" id="specially-for-you">
+      <!-- Soft drifting white Persian cat paw-print trail in background -->
+      <div class="cat-paws-layer" id="cat-paws-layer" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="ribbon-emblem" aria-hidden="true">🎀</div>
+          <p class="eyebrow">Tied with a bow</p>
+          <h2 class="section-title">Specially For <em>You</em> <span aria-hidden="true">🎀</span></h2>
+        </div>
+
+        <div class="shayari-card reveal" id="shayari-card" style="--d: 0.1s">
+          <span class="shayari-ribbon-top" aria-hidden="true"></span>
+
+          <!-- Photorealistic Sleeping White Persian Cat lying peacefully on top-right edge (tap to pet!) -->
+          <button type="button" class="persian-cat-btn" id="persian-cat-btn" aria-label="Pet the sleeping white Persian cat" title="Shhh… tap to gently pet!">
+            <img
+              src="assets/persian-cat.png"
+              alt="Fluffy white Persian kitten wearing a dusty-pink bow sleeping peacefully"
+              class="persian-cat-photo"
+              loading="lazy"
+            />
+            <span class="cat-z-overlay" aria-hidden="true">
+              <span class="cat-z z1">z</span>
+              <span class="cat-z z2">z</span>
+              <span class="cat-z z3">Z</span>
+            </span>
+          </button>
+
+          <!-- Botanical corner flowers & leaves (top-left) -->
+          <svg class="shayari-floral shayari-floral-tl" viewBox="0 0 180 150" aria-hidden="true">
+            <!-- curved stem -->
+            <path d="M18 138 C24 88, 56 42, 138 22" fill="none" stroke="#6f8b75" stroke-width="2" stroke-linecap="round" />
+            <!-- sage leaves -->
+            <path d="M36 96 C12 88, 8 64, 24 56 C38 66, 40 82, 36 96 Z" fill="#88a58f" opacity="0.92" />
+            <path d="M56 70 C50 42, 68 24, 86 28 C86 48, 72 64, 56 70 Z" fill="#78967f" opacity="0.9" />
+            <path d="M26 118 C46 118, 60 104, 62 90 C44 92, 30 104, 26 118 Z" fill="#9ab59f" opacity="0.88" />
+            <path d="M98 34 C96 14, 114 6, 130 14 C124 28, 110 36, 98 34 Z" fill="#8aa690" opacity="0.88" />
+            <!-- main blush rose -->
+            <g transform="translate(54, 48)">
+              <circle cx="0" cy="-11" r="11" fill="#f3c0c6" />
+              <circle cx="10" cy="-3" r="11" fill="#eeb0b9" />
+              <circle cx="7" cy="9" r="11" fill="#e9a0ab" />
+              <circle cx="-7" cy="9" r="11" fill="#f2bcc4" />
+              <circle cx="-10" cy="-3" r="11" fill="#f7ccd2" />
+              <circle cx="0" cy="0" r="8" fill="#d97a82" />
+              <circle cx="0" cy="0" r="3.6" fill="#f5cf84" />
+            </g>
+            <!-- secondary small blossom -->
+            <g transform="translate(96, 28) scale(0.68)">
+              <circle cx="0" cy="-10" r="9.5" fill="#fae2d9" />
+              <circle cx="9.5" cy="-3" r="9.5" fill="#f6d2c9" />
+              <circle cx="6" cy="8.5" r="9.5" fill="#f2c4ba" />
+              <circle cx="-6" cy="8.5" r="9.5" fill="#f8d8d1" />
+              <circle cx="-9.5" cy="-3" r="9.5" fill="#fdebe4" />
+              <circle cx="0" cy="0" r="4.5" fill="#efb968" />
+            </g>
+            <!-- baby's breath buds -->
+            <circle cx="128" cy="22" r="4.2" fill="#fff5e6" />
+            <circle cx="138" cy="26" r="3" fill="#f7d294" />
+            <circle cx="24" cy="76" r="3.8" fill="#fff5e6" />
+            <circle cx="22" cy="128" r="3.2" fill="#f7d294" />
+          </svg>
+
+          <!-- Botanical corner flowers & leaves (bottom-right, mirrored) -->
+          <svg class="shayari-floral shayari-floral-br" viewBox="0 0 180 150" aria-hidden="true">
+            <path d="M18 138 C24 88, 56 42, 138 22" fill="none" stroke="#6f8b75" stroke-width="2" stroke-linecap="round" />
+            <path d="M36 96 C12 88, 8 64, 24 56 C38 66, 40 82, 36 96 Z" fill="#88a58f" opacity="0.92" />
+            <path d="M56 70 C50 42, 68 24, 86 28 C86 48, 72 64, 56 70 Z" fill="#78967f" opacity="0.9" />
+            <path d="M26 118 C46 118, 60 104, 62 90 C44 92, 30 104, 26 118 Z" fill="#9ab59f" opacity="0.88" />
+            <path d="M98 34 C96 14, 114 6, 130 14 C124 28, 110 36, 98 34 Z" fill="#8aa690" opacity="0.88" />
+            <g transform="translate(54, 48)">
+              <circle cx="0" cy="-11" r="11" fill="#f3c0c6" />
+              <circle cx="10" cy="-3" r="11" fill="#eeb0b9" />
+              <circle cx="7" cy="9" r="11" fill="#e9a0ab" />
+              <circle cx="-7" cy="9" r="11" fill="#f2bcc4" />
+              <circle cx="-10" cy="-3" r="11" fill="#f7ccd2" />
+              <circle cx="0" cy="0" r="8" fill="#d97a82" />
+              <circle cx="0" cy="0" r="3.6" fill="#f5cf84" />
+            </g>
+            <g transform="translate(96, 28) scale(0.68)">
+              <circle cx="0" cy="-10" r="9.5" fill="#fae2d9" />
+              <circle cx="9.5" cy="-3" r="9.5" fill="#f6d2c9" />
+              <circle cx="6" cy="8.5" r="9.5" fill="#f2c4ba" />
+              <circle cx="-6" cy="8.5" r="9.5" fill="#f8d8d1" />
+              <circle cx="-9.5" cy="-3" r="9.5" fill="#fdebe4" />
+              <circle cx="0" cy="0" r="4.5" fill="#efb968" />
+            </g>
+            <circle cx="128" cy="22" r="4.2" fill="#fff5e6" />
+            <circle cx="138" cy="26" r="3" fill="#f7d294" />
+            <circle cx="24" cy="76" r="3.8" fill="#fff5e6" />
+            <circle cx="22" cy="128" r="3.2" fill="#f7d294" />
+          </svg>
+
+          <div class="shayari-lines">
+            <p class="shayari-line">Agar Kuch Jatana Ho Toh Zaroor Jatana,</p>
+            <p class="shayari-line">Zyada Pareshan Krta Hu Toh Beshak Batana,</p>
+            <p class="shayari-line">Ke Jyada Nhi Jaanta Hu Aapki Pasand Ke Baare Mei,</p>
+            <p class="shayari-line">Agar Ye Tohfa Pasand Aaye,</p>
+            <p class="shayari-line">Toh Zaroor Batana..</p>
+          </div>
+          <span class="shayari-flourish" aria-hidden="true">✦</span>
+          <p class="shayari-signature">With Lots Of Love From Himanshu Choubey</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Heartfelt Letter Section -->
+    <section class="section letter-section" id="letter">
+      <div class="container">
+        <div class="letter-paper reveal" id="letter-paper">
+          <div class="letter-stamp" aria-hidden="true">
+            <span class="stamp-top">AIR MAIL</span>
+            <span class="stamp-icon">✦</span>
+            <span class="stamp-date" id="letter-stamp-date">20 JAN</span>
+          </div>
+
+          <div class="letter-wax" aria-hidden="true">✦</div>
+
+          <p class="eyebrow">A letter for the new chapter</p>
+          <p class="letter-salutation" id="letter-salutation">Dearest himx,</p>
+
+          <div class="letter-body" id="letter-body">
+            <p class="letter-p">
+              I Havent Met You Till Now But Always I Love Every Conversations With Youu Cutie And I Never Get Bored
+            </p>
+            <p class="letter-p">
+              There are people who simply walk into a room, and then there are people who quietly change the temperature of it — making everyone feel softer, seen, and a little braver. You have always been the second kind.
+            </p>
+            <p class="letter-p">
+              As this new year opens its pages, I hope it meets you with gentle surprises, creative courage, unhurried rest, and love that feels just like golden hour — warm, steady, and unmistakably yours.
+            </p>
+          </div>
+
+          <div class="letter-signoff">
+            <span>With all the warmth in the world,</span>
+            <p class="letter-signature" id="letter-sender">Your biggest fan</p>
+          </div>
+
+          <div class="letter-actions">
+            <button type="button" class="btn btn-ghost" id="replay-letter-btn">Replay reveal</button>
+            <button type="button" class="btn btn-subtle" id="sparkle-letter-btn">Send a sparkle ✦</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Wish Jar -->
+    <section class="section jar-section" id="wish-jar">
+      <div class="container jar-layout">
+        <div class="jar-visual-col reveal">
+          <div class="jar-stage" id="jar-stage">
+            <!-- Glass Apothecary Jar -->
+            <div class="apothecary-jar" id="apothecary-jar" role="region" aria-label="Wish jar containing glowing wishes">
+              <div class="jar-cork" aria-hidden="true"></div>
+              <div class="jar-neck" aria-hidden="true">
+                <div class="jar-twine"></div>
+                <div class="jar-tag">wishes</div>
+              </div>
+              <div class="jar-body">
+                <div class="jar-highlight left" aria-hidden="true"></div>
+                <div class="jar-highlight right" aria-hidden="true"></div>
+
+                <!-- Photorealistic Viral Sleeping Panda Lamp hanging on a blossom branch inside top of jar -->
+                <button type="button" class="jar-bamboo-panda-btn lamp-amber" id="jar-panda-btn" aria-label="Tap the glowing sleeping panda lamp" title="Tap to change lamp glow!">
+                  <img
+                    src="assets/panda-lamp.jpg"
+                    alt="Glowing sleeping silicone baby panda lamp hanging on a wooden blossom branch"
+                    class="jar-panda-photo"
+                    loading="lazy"
+                  />
+                  <span class="panda-z-overlay" aria-hidden="true">
+                    <span class="panda-z z1">z</span>
+                    <span class="panda-z z2">z</span>
+                    <span class="panda-z z3">Z</span>
+                  </span>
+                </button>
+
+                <div class="jar-slips" id="jar-slips">
+                  <!-- Floating paper stars/slips rendered by script.js -->
+                </div>
+                <div class="jar-floor-glow" aria-hidden="true"></div>
+              </div>
+            </div>
+            <p class="jar-caption">Tap any glowing slip inside to read it</p>
+          </div>
+        </div>
+
+        <div class="jar-form-col reveal" style="--d: 0.12s">
+          <p class="eyebrow">Keep a wish</p>
+          <h2 class="section-title">Drop a wish into <em>the jar</em></h2>
+          <p class="section-desc">
+            Write a small hope, blessing, or inside joke for the year ahead. We’ll fold it into a glowing star and keep it right here.
+          </p>
+
+          <form class="wish-form" id="wish-form">
+            <div class="field">
+              <label for="wish-input">Your birthday wish</label>
+              <textarea
+                id="wish-input"
+                rows="3"
+                maxlength="220"
+                placeholder="May your morning coffee always hit just right and your dreams feel closer than ever..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="wish-author">From (optional)</label>
+                <input type="text" id="wish-author" maxlength="32" placeholder="Someone who adores you" />
+              </div>
+              <button type="submit" class="btn btn-primary" id="wish-submit">
+                <span>Fold &amp; Drop</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z" />
+                </svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Atmospheric Sky Lantern Finale -->
+    <section class="lantern-finale" id="finale">
+      <div class="starfield" id="starfield" aria-hidden="true"></div>
+      <div class="lantern-sky" id="lantern-sky" aria-hidden="true"></div>
+
+      <div class="container finale-inner reveal">
+        <p class="eyebrow light">One last wish before tonight</p>
+        <h2 class="finale-title">Send a lantern into <em>the sky</em></h2>
+        <p class="finale-desc">
+          Tap the sky anywhere — or press the button below — to float another glowing wish upward.
+        </p>
+
+        <div class="finale-actions">
+          <button type="button" class="btn btn-lantern" id="release-lantern-btn">
+            <span class="lantern-dot" aria-hidden="true"></span>
+            <span>Release a Wish Lantern</span>
+          </button>
+          <span class="lantern-counter" id="lantern-counter">4 lanterns drifting tonight</span>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <p id="footer-credit">Crafted with golden light for himx’s birthday.</p>
+          <div class="footer-links">
+            <button type="button" class="text-link" id="replay-intro-btn">Replay envelope</button>
+            <button type="button" class="text-link" id="footer-customize-btn">Personalize page</button>
+            <button type="button" class="text-link" id="copy-link-footer">Copy share link</button>
+          </div>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Polaroid Lightbox Modal -->
+  <div class="modal-backdrop" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="modal-panel lightbox-panel">
+      <button type="button" class="modal-close" id="lightbox-close" aria-label="Close memory">×</button>
+      <div class="lightbox-media">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+      <div class="lightbox-copy">
+        <p class="eyebrow" id="lightbox-date">Pookiee🎀 · Favorite Frame</p>
+        <h3 class="lightbox-title" id="lightbox-title">himx</h3>
+        <div class="lightbox-nav" id="lightbox-nav" hidden>
+          <button type="button" class="circle-btn" id="lightbox-prev" aria-label="Previous photo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <span class="deck-counter" id="lightbox-count">1 / 1</span>
+          <button type="button" class="circle-btn" id="lightbox-next" aria-label="Next photo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wish Reader Modal -->
+  <div class="modal-backdrop" id="wish-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wish-modal-author">
+    <div class="modal-panel wish-modal-panel">
+      <button type="button" class="modal-close" id="wish-modal-close" aria-label="Close wish">×</button>
+      <span class="wish-modal-star" aria-hidden="true">✦</span>
+      <blockquote class="wish-modal-text" id="wish-modal-text"></blockquote>
+      <p class="wish-modal-author" id="wish-modal-author"></p>
+    </div>
+  </div>
+
+  <!-- Personalize Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="customize-backdrop" hidden>
+    <aside class="drawer-panel" id="customize-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-head">
+        <div>
+          <p class="eyebrow">Make it yours</p>
+          <h2 id="drawer-title">Personalize Page</h2>
+        </div>
+        <button type="button" class="modal-close" id="customize-close" aria-label="Close personalize panel">×</button>
+      </div>
+
+      <form class="drawer-form" id="customize-form">
+        <div class="field">
+          <label for="cfg-name">Recipient’s name</label>
+          <input type="text" id="cfg-name" maxlength="40" required />
+        </div>
+
+        <div class="field-row two-col">
+          <div class="field">
+            <label for="cfg-age">Age / Chapter</label>
+            <input type="number" id="cfg-age" min="1" max="120" required />
+          </div>
+          <div class="field">
+            <label for="cfg-date">Birthday label</label>
+            <input type="text" id="cfg-date" maxlength="30" placeholder="December 27" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="cfg-subtitle">Hero subtitle</label>
+          <textarea id="cfg-subtitle" rows="3" maxlength="260" required></textarea>
+        </div>
+
+        <div class="field">
+          <label for="cfg-letter">Personal letter (separate paragraphs with a blank line)</label>
+          <textarea id="cfg-letter" rows="7" maxlength="1400" required></textarea>
+        </div>
+
+        <div class="field">
+          <label for="cfg-sender">Signed by</label>
+          <input type="text" id="cfg-sender" maxlength="40" required />
+        </div>
+
+        <div class="drawer-buttons">
+          <button type="submit" class="btn btn-primary full">Save &amp; Update</button>
+          <button type="button" class="btn btn-ghost full" id="copy-share-btn">Copy Shareable Link</button>
+          <button type="button" class="btn btn-subtle full" id="reset-config-btn">Reset to Default</button>
+        </div>
+      </form>
+    </aside>
+  </div>
+
+  <!-- Open-Site Song Prompt Popup (shown right after unlocking passcode) -->
+  <div class="modal-backdrop music-prompt-backdrop" id="music-prompt" hidden role="dialog" aria-modal="true" aria-labelledby="music-prompt-title">
+    <div class="modal-panel music-prompt-panel decorated-modal">
+      <span class="modal-ribbon-top" aria-hidden="true"></span>
+
+      <!-- Floating musical note sparkles -->
+      <div class="music-float-notes" aria-hidden="true">
+        <span class="fn fn-1">♪</span>
+        <span class="fn fn-2">♫</span>
+        <span class="fn fn-3">✦</span>
+        <span class="fn fn-4">♪</span>
+      </div>
+
+      <!-- Matching floral corners -->
+      <svg class="modal-floral modal-floral-tl" viewBox="0 0 180 150" aria-hidden="true">
+        <path d="M18 138 C24 88, 56 42, 138 22" fill="none" stroke="#6f8b75" stroke-width="2" stroke-linecap="round" />
+        <path d="M36 96 C12 88, 8 64, 24 56 C38 66, 40 82, 36 96 Z" fill="#88a58f" opacity="0.92" />
+        <path d="M56 70 C50 42, 68 24, 86 28 C86 48, 72 64, 56 70 Z" fill="#78967f" opacity="0.9" />
+        <path d="M26 118 C46 118, 60 104, 62 90 C44 92, 30 104, 26 118 Z" fill="#9ab59f" opacity="0.88" />
+        <path d="M98 34 C96 14, 114 6, 130 14 C124 28, 110 36, 98 34 Z" fill="#8aa690" opacity="0.88" />
+        <g transform="translate(54, 48)">
+          <circle cx="0" cy="-11" r="11" fill="#f3c0c6" />
+          <circle cx="10" cy="-3" r="11" fill="#eeb0b9" />
+          <circle cx="7" cy="9" r="11" fill="#e9a0ab" />
+          <circle cx="-7" cy="9" r="11" fill="#f2bcc4" />
+          <circle cx="-10" cy="-3" r="11" fill="#f7ccd2" />
+          <circle cx="0" cy="0" r="8" fill="#d97a82" />
+          <circle cx="0" cy="0" r="3.6" fill="#f5cf84" />
+        </g>
+        <g transform="translate(96, 28) scale(0.68)">
+          <circle cx="0" cy="-10" r="9.5" fill="#fae2d9" />
+          <circle cx="9.5" cy="-3" r="9.5" fill="#f6d2c9" />
+          <circle cx="6" cy="8.5" r="9.5" fill="#f2c4ba" />
+          <circle cx="-6" cy="8.5" r="9.5" fill="#f8d8d1" />
+          <circle cx="-9.5" cy="-3" r="9.5" fill="#fdebe4" />
+          <circle cx="0" cy="0" r="4.5" fill="#efb968" />
+        </g>
+        <circle cx="128" cy="22" r="4.2" fill="#fff5e6" />
+        <circle cx="138" cy="26" r="3" fill="#f7d294" />
+        <circle cx="24" cy="76" r="3.8" fill="#fff5e6" />
+      </svg>
+
+      <svg class="modal-floral modal-floral-br" viewBox="0 0 180 150" aria-hidden="true">
+        <path d="M18 138 C24 88, 56 42, 138 22" fill="none" stroke="#6f8b75" stroke-width="2" stroke-linecap="round" />
+        <path d="M36 96 C12 88, 8 64, 24 56 C38 66, 40 82, 36 96 Z" fill="#88a58f" opacity="0.92" />
+        <path d="M56 70 C50 42, 68 24, 86 28 C86 48, 72 64, 56 70 Z" fill="#78967f" opacity="0.9" />
+        <path d="M26 118 C46 118, 60 104, 62 90 C44 92, 30 104, 26 118 Z" fill="#9ab59f" opacity="0.88" />
+        <g transform="translate(54, 48)">
+          <circle cx="0" cy="-11" r="11" fill="#f3c0c6" />
+          <circle cx="10" cy="-3" r="11" fill="#eeb0b9" />
+          <circle cx="7" cy="9" r="11" fill="#e9a0ab" />
+          <circle cx="-7" cy="9" r="11" fill="#f2bcc4" />
+          <circle cx="-10" cy="-3" r="11" fill="#f7ccd2" />
+          <circle cx="0" cy="0" r="8" fill="#d97a82" />
+          <circle cx="0" cy="0" r="3.6" fill="#f5cf84" />
+        </g>
+        <g transform="translate(96, 28) scale(0.68)">
+          <circle cx="0" cy="-10" r="9.5" fill="#fae2d9" />
+          <circle cx="9.5" cy="-3" r="9.5" fill="#f6d2c9" />
+          <circle cx="6" cy="8.5" r="9.5" fill="#f2c4ba" />
+          <circle cx="-6" cy="8.5" r="9.5" fill="#f8d8d1" />
+          <circle cx="-9.5" cy="-3" r="9.5" fill="#fdebe4" />
+          <circle cx="0" cy="0" r="4.5" fill="#efb968" />
+        </g>
+        <circle cx="128" cy="22" r="4.2" fill="#fff5e6" />
+        <circle cx="138" cy="26" r="3" fill="#f7d294" />
+      </svg>
+
+      <button type="button" class="modal-close" id="music-prompt-close" aria-label="Close song prompt">×</button>
+
+      <!-- Spinning glowing vinyl record emblem -->
+      <div class="vinyl-wrap" aria-hidden="true">
+        <span class="vinyl-ring r1"></span>
+        <span class="vinyl-ring r2"></span>
+        <div class="vinyl-disc">
+          <div class="vinyl-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <p class="eyebrow">Set the mood</p>
+      <h2 class="music-prompt-title" id="music-prompt-title">Special Birthday <em>Song</em></h2>
+      <p class="music-prompt-desc">
+        Play this special song while you open the envelope and explore your gift.
+      </p>
+
+      <div class="prompt-eq" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+
+      <div class="music-prompt-actions">
+        <button type="button" class="btn btn-primary" id="music-prompt-play">
+          <span>Play Song ♪</span>
+        </button>
+        <button type="button" class="btn btn-subtle" id="music-prompt-skip">
+          <span>Maybe later</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Passcode Gate Popup (shown first on opening website) -->
+  <div class="modal-backdrop passcode-backdrop" id="passcode-modal" role="dialog" aria-modal="true" aria-labelledby="passcode-title">
+    <div class="modal-panel passcode-panel decorated-modal" id="passcode-panel">
+      <span class="modal-ribbon-top" aria-hidden="true"></span>
+
+      <!-- Botanical floral corners (top-left & bottom-right) -->
+      <svg class="modal-floral modal-floral-tl" viewBox="0 0 180 150" aria-hidden="true">
+        <path d="M18 138 C24 88, 56 42, 138 22" fill="none" stroke="#6f8b75" stroke-width="2" stroke-linecap="round" />
+        <path d="M36 96 C12 88, 8 64, 24 56 C38 66, 40 82, 36 96 Z" fill="#88a58f" opacity="0.92" />
+        <path d="M56 70 C50 42, 68 24, 86 28 C86 48, 72 64, 56 70 Z" fill="#78967f" opacity="0.9" />
+        <path d="M26 118 C46 118, 60 104, 62 90 C44 92, 30 104, 26 118 Z" fill="#9ab59f" opacity="0.88" />
+        <path d="M98 34 C96 14, 114 6, 130 14 C124 28, 110 36, 98 34 Z" fill="#8aa690" opacity="0.88" />
+        <g transform="translate(54, 48)">
+          <circle cx="0" cy="-11" r="11" fill="#f3c0c6" />
+          <circle cx="10" cy="-3" r="11" fill="#eeb0b9" />
+          <circle cx="7" cy="9" r="11" fill="#e9a0ab" />
+          <circle cx="-7" cy="9" r="11" fill="#f2bcc4" />
+          <circle cx="-10" cy="-3" r="11" fill="#f7ccd2" />
+          <circle cx="0" cy="0" r="8" fill="#d97a82" />
+          <circle cx="0" cy="0" r="3.6" fill="#f5cf84" />
+        </g>
+        <g transform="translate(96, 28) scale(0.68)">
+          <circle cx="0" cy="-10" r="9.5" fill="#fae2d9" />
+          <circle cx="9.5" cy="-3" r="9.5" fill="#f6d2c9" />
+          <circle cx="6" cy="8.5" r="9.5" fill="#f2c4ba" />
+          <circle cx="-6" cy="8.5" r="9.5" fill="#f8d8d1" />
+          <circle cx="-9.5" cy="-3" r="9.5" fill="#fdebe4" />
+          <circle cx="0" cy="0" r="4.5" fill="#efb968" />
+        </g>
+        <circle cx="128" cy="22" r="4.2" fill="#fff5e6" />
+        <circle cx="138" cy="26" r="3" fill="#f7d294" />
+        <circle cx="24" cy="76" r="3.8" fill="#fff5e6" />
+        <circle cx="22" cy="128" r="3.2" fill="#f7d294" />
+      </svg>
+
+      <svg class="modal-floral modal-floral-br" viewBox="0 0 180 150" aria-hidden="true">
+        <path d="M18 138 C24 88, 56 42, 138 22" fill="none" stroke="#6f8b75" stroke-width="2" stroke-linecap="round" />
+        <path d="M36 96 C12 88, 8 64, 24 56 C38 66, 40 82, 36 96 Z" fill="#88a58f" opacity="0.92" />
+        <path d="M56 70 C50 42, 68 24, 86 28 C86 48, 72 64, 56 70 Z" fill="#78967f" opacity="0.9" />
+        <path d="M26 118 C46 118, 60 104, 62 90 C44 92, 30 104, 26 118 Z" fill="#9ab59f" opacity="0.88" />
+        <path d="M98 34 C96 14, 114 6, 130 14 C124 28, 110 36, 98 34 Z" fill="#8aa690" opacity="0.88" />
+        <g transform="translate(54, 48)">
+          <circle cx="0" cy="-11" r="11" fill="#f3c0c6" />
+          <circle cx="10" cy="-3" r="11" fill="#eeb0b9" />
+          <circle cx="7" cy="9" r="11" fill="#e9a0ab" />
+          <circle cx="-7" cy="9" r="11" fill="#f2bcc4" />
+          <circle cx="-10" cy="-3" r="11" fill="#f7ccd2" />
+          <circle cx="0" cy="0" r="8" fill="#d97a82" />
+          <circle cx="0" cy="0" r="3.6" fill="#f5cf84" />
+        </g>
+        <g transform="translate(96, 28) scale(0.68)">
+          <circle cx="0" cy="-10" r="9.5" fill="#fae2d9" />
+          <circle cx="9.5" cy="-3" r="9.5" fill="#f6d2c9" />
+          <circle cx="6" cy="8.5" r="9.5" fill="#f2c4ba" />
+          <circle cx="-6" cy="8.5" r="9.5" fill="#f8d8d1" />
+          <circle cx="-9.5" cy="-3" r="9.5" fill="#fdebe4" />
+          <circle cx="0" cy="0" r="4.5" fill="#efb968" />
+        </g>
+        <circle cx="128" cy="22" r="4.2" fill="#fff5e6" />
+        <circle cx="138" cy="26" r="3" fill="#f7d294" />
+        <circle cx="24" cy="76" r="3.8" fill="#fff5e6" />
+        <circle cx="22" cy="128" r="3.2" fill="#f7d294" />
+      </svg>
+
+      <div class="passcode-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="3" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          <circle cx="12" cy="16.5" r="1.2" fill="currentColor" stroke="none" />
+        </svg>
+      </div>
+      <p class="eyebrow">A secret just for you</p>
+      <h2 class="passcode-title" id="passcode-title">Enter the <em>passcode</em></h2>
+      <p class="passcode-hint" id="passcode-hint">Hint: The year you were born ✦</p>
+
+      <!-- Glowing passcode dots row -->
+      <div class="passcode-dots-row" id="passcode-dots" aria-live="polite" aria-label="Entered passcode digits"></div>
+      <p class="passcode-error" id="passcode-error" aria-live="polite"></p>
+
+      <!-- Aesthetic Numeric Keypad -->
+      <div class="passcode-keypad" id="passcode-keypad" role="group" aria-label="Passcode numeric keypad">
+        <button type="button" class="kp-key" data-digit="1">1</button>
+        <button type="button" class="kp-key" data-digit="2">2</button>
+        <button type="button" class="kp-key" data-digit="3">3</button>
+        <button type="button" class="kp-key" data-digit="4">4</button>
+        <button type="button" class="kp-key" data-digit="5">5</button>
+        <button type="button" class="kp-key" data-digit="6">6</button>
+        <button type="button" class="kp-key" data-digit="7">7</button>
+        <button type="button" class="kp-key" data-digit="8">8</button>
+        <button type="button" class="kp-key" data-digit="9">9</button>
+        <button type="button" class="kp-key kp-util" id="kp-back" aria-label="Backspace">⌫</button>
+        <button type="button" class="kp-key" data-digit="0">0</button>
+        <button type="button" class="kp-key kp-submit" id="kp-enter" aria-label="Unlock gift">✦</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
